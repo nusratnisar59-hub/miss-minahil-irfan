@@ -1,0 +1,82 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7ff;
+}
+
+.container {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+h1 {
+    font-size: 40px;
+    color: #c43131;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 20px;
+    color: #777;
+}
+
+dotlottie-wc {
+    width: 300px;
+    height: 300px;
+    margin: 30px auto;
+}
+
+
+.lottie-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 20px;
+  background-color: #ffffff;
+  color: #111827;
+  border: 2px solid #e5e7eb;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Lottie Player ka explicit size aur display set karein */
+.lottie-btn lottie-player {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+
+.Card-one{
+    background-color: aqua;
+    color: rgb(19, 19, 30);
+    margin: 2px;
+    /* height: 200px; */
+}
+.Card-two{
+    background-color: aquamarine;
+    color: rgb(19, 19, 30);
+    /* height: 200px; */
+    margin: 2px;
+}
+.Card-three{
+    background-color: blueviolet;
+    color: rgb(19, 19, 30);
+    margin: 2px;
+    /* height: 200px; */
+}
+.Card-four{
+    background-color: brown;
+    /* height: 200px; */
+    color: rgb(19, 19, 30);
+    margin: 2px;
+}
