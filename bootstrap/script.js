@@ -1,15 +1,15 @@
-const btn = document.getElementById('switchBtn');
-const player = document.getElementById('mySwitchAnim');
+// const btn = document.getElementById('switchBtn');
+// const player = document.getElementById('mySwitchAnim');
 
-let isPlaying = false
+// let isPlaying = false
 
-btn.addEventListener('click', () =>{
+// btn.addEventListener('click', () =>{
     
-    if(!isPlaying) {
-        player.play();
-        isPlaying = true;
-    } else {
-        Player.stop();
-        isPlaying = false
-    }
-});
+//     if(!isPlaying) {
+//         player.play();
+//         isPlaying = true;
+//     } else {
+//         Player.stop();
+//         isPlaying = false
+//     }
+// });
