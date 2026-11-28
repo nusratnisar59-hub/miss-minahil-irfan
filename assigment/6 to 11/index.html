@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        //  4. Display the Marks Sheet on the page 
+        document.write(`
+        <div style="border: 1px solid #3b82f6; padding: 20px; width: 350px; font-faMily: 'Times New Roman', serif;">
+            <h1 style="margin-top: 0;">Marks Sheet</h1>
+            <br/>
+            <p style="font-size: 20px; margin: 6px 0;">Total marks : ${totalMarks}</p>
+            <p style="font-size: 20px; margin: 6px 0;">Marks obtained : ${marksObtained}</p>
+            <p style="font-size: 20px; margin: 6px 0;">Percentage : ${percentage.toFixed(0)}%</p>
+            <p style="font-size: 20px; margin: 6px 0;">Grade : ${grade}</p>
+            <p style="font-size: 20px; margin: 6px 0;">Remarks : ${remarks}</p>
+            </div>
+            `);
+            </script>
+
+    <script src="script9.js"></script>
+</body>
+</html>
