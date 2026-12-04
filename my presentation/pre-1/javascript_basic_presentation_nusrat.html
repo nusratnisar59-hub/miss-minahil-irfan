@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Basic - Interactive Presentation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel for luxury serif headings, Plus Jakarta Sans & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        gold: {
+                            100: '#FAF3E0',
+                            200: '#F3E2B3',
+                            300: '#E6C675',
+                            400: '#D4AF37',
+                            500: '#B8860B',
+                            600: '#8C6508',
+                            700: '#5E4304',
+                        },
+                        cream: '#FAF9F6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Luxury Theme & Animations */
+        body {
+            background-color: #EFECE6;
+            background-image: radial-gradient(#D4AF37 0.75px, transparent 0.75px), radial-gradient(#D4AF37 0.75px, #EFECE6 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            overflow-x: hidden;
+        }
+
+        /* Metallic Gold Text Gradient */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #8C6508 0%, #D4AF37 35%, #AA7C11 65%, #755305 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 10px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Gold Metallic Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #C59B27 0%, #E2C05B 50%, #A67C13 100%);
+            box-shadow: 0 4px 15px rgba(184, 134, 11, 0.35);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(184, 134, 11, 0.5);
+            filter: brightness(1.05);
+        }
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* Geometric Diamond Grid Pattern on Slide Card */
+        .slide-geometric-bg {
+            background-color: #FAF9F6;
+            background-image: 
+                linear-gradient(45deg, rgba(184, 134, 11, 0.08) 1px, transparent 1px),
+                linear-gradient(-45deg, rgba(184, 134, 11, 0.08) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.9) 0%, rgba(244,241,234,0.6) 100%);
+            background-size: 90px 90px, 90px 90px, 100% 100%;
+        }
+
+        /* Mandala Gentle Rotation Animation */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes slowSpinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .mandala-spin {
+            animation: slowSpin 75s linear infinite;
+            transform-origin: center;
+        }
+        .mandala-spin-reverse {
+            animation: slowSpinReverse 90s linear infinite;
+            transform-origin: center;
+        }
+
+        /* Slide Content Staggered Entrance Animations */
+        @keyframes slideFadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(22px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .animate-reveal {
+            animation: slideFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        /* Custom Scrollbar for mobile/grid */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3EFE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-stone-800 font-sans selection:bg-gold-300 selection:text-stone-900">
+
+    <!-- Top Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1.5 bg-stone-200/80 z-50">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-gold-600 via-gold-400 to-gold-500 transition-all duration-500 ease-out" style="width: 10%;"></div>
+    </div>
+
+    <!-- Header Navigation Bar -->
+    <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 z-40">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl btn-gold flex items-center justify-center text-white font-serif font-bold text-lg shadow-md">
+                JS
+            </div>
+            <div>
+                <h1 class="font-serif font-bold text-sm sm:text-base text-gold-700 tracking-wider">JAVASCRIPT BASIC</h1>
+                <p class="text-xs text-stone-500 hidden sm:block">Interactive Presentation by Nusrat</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Slide Counter Badge -->
+            <span id="slideCounter" class="px-3.5 py-1.5 rounded-full bg-white/90 border border-gold-300 text-gold-700 font-semibold text-xs sm:text-sm shadow-sm">
+                Slide 1 of 10
+            </span>
+
+            <!-- Grid / Presentation View Toggle -->
+            <button id="toggleViewBtn" onclick="toggleGridView()" class="flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white hover:bg-gold-100 border border-gold-400 text-gold-700 font-medium text-xs sm:text-sm shadow-sm transition-all cursor-pointer">
+                <svg id="gridIcon" class="w-4 h-4 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                </svg>
+                <span id="viewBtnText">All Slides</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Presentation Stage -->
+    <main class="flex-grow flex items-center justify-center w-full max-w-6xl mx-auto px-3 sm:px-6 py-2 sm:py-4">
+        
+        <!-- Single Slide View Container -->
+        <div id="singleSlideStage" class="w-full flex items-center justify-center">
+            <div id="slideCard" class="relative w-full min-h-[460px] sm:min-h-[530px] md:aspect-[16/9] max-h-[760px] rounded-2xl sm:rounded-3xl slide-geometric-bg border-2 border-gold-300/80 shadow-[0_20px_50px_rgba(140,101,8,0.18)] overflow-hidden flex flex-col justify-center items-center p-6 sm:p-12 md:p-16 transition-all duration-300">
+                <!-- Decorative Ornaments injected dynamically per slide -->
+                <div id="decorationsLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+                
+                <!-- Slide Content Container -->
+                <div id="slideContent" class="relative z-10 w-full max-w-4xl mx-auto flex flex-col justify-center">
+                    <!-- Dynamic slide content renders here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Overview Container (Hidden by default) -->
+        <div id="gridOverviewStage" class="hidden w-full py-4">
+            <div class="mb-6 text-center">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text">Presentation Overview</h2>
+                <p class="text-sm text-stone-600 mt-1">Kisi bhi card par click karke us slide ko open karein</p>
+            </div>
+            <div id="gridCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Thumbnail cards rendered via JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Controls Footer -->
+    <footer id="presentationControls" class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-5 pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 z-40">
+        <!-- Dot Indicators -->
+        <div id="dotsContainer" class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-center">
+            <!-- Dots injected via JS -->
+        </div>
+
+        <!-- Previous / Next Navigation Buttons -->
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+            <button id="prevBtn" onclick="prevSlide()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-gold-100 disabled:opacity-40 disabled:pointer-events-none border border-gold-400 text-gold-700 font-semibold text-sm shadow-sm transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                <span>Previous</span>
+            </button>
+
+            <button id="nextBtn" onclick="nextSlide()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl btn-gold text-white font-semibold text-sm shadow-md transition-all cursor-pointer">
+                <span>Next</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Custom Styled Interactive Output Modal (Replaces native alert() safely & looks stunning) -->
+    <div id="customOutputModal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl border-2 border-gold-400 shadow-2xl max-w-md w-full overflow-hidden transform scale-95 transition-transform duration-300" id="modalBox">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-gold-600 via-gold-400 to-gold-500 px-5 py-3.5 flex items-center justify-between text-white">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-white/90 inline-block"></span>
+                    <span class="font-serif font-bold tracking-wide text-sm" id="modalTitle">JavaScript Pop-up Alert</span>
+                </div>
+                <button onclick="closeOutputModal()" class="text-white/80 hover:text-white transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div class="p-6 slide-geometric-bg">
+                <div id="modalContent" class="text-stone-800 text-base sm:text-lg font-medium"></div>
+            </div>
+            <!-- Modal Footer -->
+            <div class="px-5 py-3 bg-stone-50 border-t border-gold-200 flex justify-end">
+                <button onclick="closeOutputModal()" class="px-5 py-2 rounded-xl btn-gold text-white font-semibold text-sm cursor-pointer">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Reusable SVG Vectors for Luxury Islamic/Geometric Mandala & Gold Corner Curves
+         */
+        const SVG_ASSETS = {
+            mandala: `
+                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E6C675"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#8C6508"/>
+                        </linearGradient>
+                    </defs>
+                    <g fill="none" stroke="url(#goldGrad)" stroke-width="1.8">
+                        <circle cx="100" cy="100" r="90" stroke-dasharray="4 3"/>
+                        <circle cx="100" cy="100" r="78"/>
+                        <circle cx="100" cy="100" r="62" stroke-width="2.5"/>
+                        <circle cx="100" cy="100" r="44"/>
+                        <circle cx="100" cy="100" r="24" fill="#FAF3E0"/>
+                        <!-- 12 Petals -->
+                        ${Array.from({length: 12}).map((_, i) => `
+                            <g transform="rotate(${i * 30} 100 100)">
+                                <path d="M100 10 Q116 40 100 62 Q84 40 100 10 Z" fill="url(#goldGrad)" fill-opacity="0.22"/>
+                                <path d="M100 22 Q110 42 100 58 Q90 42 100 22 Z" fill="#FFFFFF" fill-opacity="0.8"/>
+                                <circle cx="100" cy="36" r="2.2" fill="#8C6508"/>
+                            </g>
+                        `).join('')}
+                        <!-- Inner Star -->
+                        ${Array.from({length: 8}).map((_, i) => `
+                            <rect x="83" y="83" width="34" height="34" transform="rotate(${i * 45} 100 100)" stroke="#B8860B" stroke-width="1.2"/>
+                        `).join('')}
+                    </g>
+                </svg>
+            `,
+            topLeftCorner: `
+                <svg viewBox="0 0 320 220" class="w-full h-full" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="ribbonGold1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#B8860B"/>
+                            <stop offset="50%" stop-color="#E6C675"/>
+                            <stop offset="100%" stop-color="#9E730A"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Geometric Lattice Pattern in Corner -->
+                    <path d="M0,0 L280,0 C180,45 65,35 0,185 Z" fill="#FAF3E0" fill-opacity="0.7"/>
+                    <g stroke="#D4AF37" stroke-width="1" opacity="0.45" fill="none">
+                        <circle cx="30" cy="30" r="25"/><circle cx="70" cy="20" r="25"/><circle cx="20" cy="70" r="25"/>
+                        <circle cx="110" cy="15" r="25"/><circle cx="15" cy="110" r="25"/><circle cx="55" cy="55" r="25"/>
+                    </g>
+                    <!-- Thick Metallic Ribbon Curve -->
+                    <path d="M0,185 C65,35 180,45 280,0 L255,0 C165,32 55,22 0,155 Z" fill="url(#ribbonGold1)"/>
+                </svg>
+            `,
+            bottomRightCorner: `
+                <svg viewBox="0 0 320 220" class="w-full h-full" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="ribbonGold2" x1="100%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" stop-color="#B8860B"/>
+                            <stop offset="50%" stop-color="#E6C675"/>
+                            <stop offset="100%" stop-color="#9E730A"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M320,220 L40,220 C140,175 255,185 320,35 Z" fill="#FAF3E0" fill-opacity="0.7"/>
+                    <g stroke="#D4AF37" stroke-width="1" opacity="0.45" fill="none">
+                        <circle cx="290" cy="190" r="25"/><circle cx="250" cy="200" r="25"/><circle cx="300" cy="150" r="25"/>
+                        <circle cx="210" cy="205" r="25"/><circle cx="305" cy="110" r="25"/><circle cx="265" cy="165" r="25"/>
+                    </g>
+                    <path d="M320,35 C255,185 140,175 40,220 L65,220 C155,188 265,198 320,65 Z" fill="url(#ribbonGold2)"/>
+                </svg>
+            `
+        };
+
+        /**
+         * Exact Data for All 10 Presentation Slides
+         */
+        const slidesData = [
+            // Slide 1
+            {
+                id: 1,
+                title: "JAVASCRIPT BASIC",
+                decorLayout: "cover",
+                render: () => `
+                    <div class="text-center py-6 sm:py-10">
+                        <div class="inline-block px-4 py-1 mb-4 rounded-full bg-gold-100 border border-gold-300 text-gold-700 text-xs font-semibold tracking-widest uppercase animate-reveal">
+                            Presentation
+                        </div>
+                        <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold gold-gradient-text tracking-wide leading-tight animate-reveal delay-100">
+                            JAVASCRIPT BASIC
+                        </h1>
+                        <div class="w-24 sm:w-36 h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto my-5 animate-reveal delay-200"></div>
+                        <p class="text-lg sm:text-2xl md:text-3xl text-stone-800 font-medium tracking-normal animate-reveal delay-300">
+                            Alert, Variable for string and Number
+                        </p>
+                    </div>
+                `
+            },
+            // Slide 2
+            {
+                id: 2,
+                title: "INTRODUCTION",
+                decorLayout: "leftRibbonRightMandala",
+                render: () => `
+                    <div class="text-center sm:text-left sm:pl-6 md:pl-10">
+                        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold gold-gradient-text tracking-wide mb-6 sm:mb-8 animate-reveal">
+                            INTRODUCTION
+                        </h2>
+                        <div class="space-y-3 sm:space-y-4 text-lg sm:text-2xl text-stone-800 font-medium leading-relaxed max-w-2xl mx-auto sm:mx-0">
+                            <p class="animate-reveal delay-100 text-gold-700 font-semibold">Assalam-o-Alaikum everyone!</p>
+                            <p class="animate-reveal delay-200">Mera naam <span class="font-bold text-gold-700 underline decoration-gold-400 decoration-2 underline-offset-4">Nusrat</span> hai.</p>
+                            <p class="animate-reveal delay-300">Aaj main aapke samne JavaScript ke 3 important chapters par presentation dene ja rahi hoon.</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 3
+            {
+                id: 3,
+                title: "HAMARE AAJ KE TOPICS HAIN:",
+                decorLayout: "sideCurves",
+                render: () => `
+                    <div class="text-center">
+                        <h2 class="font-serif text-2xl sm:text-4xl md:text-[2.6rem] font-bold gold-gradient-text tracking-wide mb-8 sm:mb-10 animate-reveal">
+                            HAMARE AAJ KE TOPICS HAIN:
+                        </h2>
+                        <div class="max-w-lg mx-auto space-y-4 sm:space-y-5 text-left">
+                            <div class="flex items-center gap-4 sm:gap-6 p-3.5 sm:p-4 rounded-2xl bg-white/80 border border-gold-300/70 shadow-sm hover:border-gold-500 transition-all animate-reveal delay-100">
+                                <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-full btn-gold text-white font-serif font-bold flex items-center justify-center text-lg sm:text-xl shrink-0">1.</span>
+                                <span class="text-lg sm:text-2xl font-semibold text-stone-800">Alerts</span>
+                            </div>
+                            <div class="flex items-center gap-4 sm:gap-6 p-3.5 sm:p-4 rounded-2xl bg-white/80 border border-gold-300/70 shadow-sm hover:border-gold-500 transition-all animate-reveal delay-200">
+                                <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-full btn-gold text-white font-serif font-bold flex items-center justify-center text-lg sm:text-xl shrink-0">2.</span>
+                                <span class="text-lg sm:text-2xl font-semibold text-stone-800">Variables for Strings</span>
+                            </div>
+                            <div class="flex items-center gap-4 sm:gap-6 p-3.5 sm:p-4 rounded-2xl bg-white/80 border border-gold-300/70 shadow-sm hover:border-gold-500 transition-all animate-reveal delay-300">
+                                <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-full btn-gold text-white font-serif font-bold flex items-center justify-center text-lg sm:text-xl shrink-0">3.</span>
+                                <span class="text-lg sm:text-2xl font-semibold text-stone-800">Variables for Numbers</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 4
+            {
+                id: 4,
+                title: "ALERTS",
+                decorLayout: "topMandala",
+                render: () => `
+                    <div>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold gold-gradient-text tracking-wide text-center mb-8 sm:mb-10 animate-reveal">
+                            ALERTS
+                        </h2>
+                        <ul class="space-y-6 sm:space-y-8 text-lg sm:text-2xl text-stone-800 font-medium leading-relaxed max-w-3xl mx-auto">
+                            <li class="flex items-start gap-4 bg-white/75 p-4 sm:p-5 rounded-2xl border border-gold-200 shadow-sm animate-reveal delay-100">
+                                <span class="text-gold-600 text-2xl sm:text-3xl leading-none mt-0.5">•</span>
+                                <span>Alert JavaScript ka aik function hai jis ki madad se hum user ko koi message dikha sakte hain.</span>
+                            </li>
+                            <li class="flex items-start gap-4 bg-white/75 p-4 sm:p-5 rounded-2xl border border-gold-200 shadow-sm animate-reveal delay-200">
+                                <span class="text-gold-600 text-2xl sm:text-3xl leading-none mt-0.5">•</span>
+                                <span>Jab hum alert use karte hain to screen par aik chhota sa pop-up box show hota hai.</span>
+                            </li>
+                        </ul>
+                    </div>
+                `
+            },
+            // Slide 5
+            {
+                id: 5,
+                title: "EXAMPLE: (Alerts)",
+                decorLayout: "cover",
+                render: () => `
+                    <div class="text-center">
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold gold-gradient-text tracking-wide mb-6 animate-reveal">
+                            EXAMPLE:
+                        </h2>
+                        
+                        <!-- Code Box -->
+                        <div class="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-4 bg-stone-900 text-amber-300 px-5 py-3.5 sm:px-7 sm:py-4 rounded-2xl border-2 border-gold-400 shadow-lg mb-6 sm:mb-8 animate-reveal delay-100">
+                            <code class="font-mono text-base sm:text-xl font-medium tracking-wide">
+                                alert(<span class="text-emerald-300">"Welcome to JavaScript!"</span>);
+                            </code>
+                            <button onclick="runSlide5Demo()" class="px-4 py-1.5 rounded-xl btn-gold text-white font-sans font-semibold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shrink-0">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                                Test Alert
+                            </button>
+                        </div>
+
+                        <!-- Explanation Text -->
+                        <div class="max-w-2xl mx-auto text-left space-y-2 sm:space-y-3 text-base sm:text-xl text-stone-800 font-medium leading-relaxed bg-white/80 p-5 sm:p-6 rounded-2xl border border-gold-200 shadow-sm animate-reveal delay-200">
+                            <p class="font-semibold text-gold-700">User ko notification dene ke liye.</p>
+                            <p>Misal ke taur par jab hum kisi website par jate hain aur welcome ka message show hota hai to hum Alert use kar sakte hain.</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 6
+            {
+                id: 6,
+                title: "VARIABLES FOR STRINGS",
+                decorLayout: "cover",
+                render: () => `
+                    <div class="text-center">
+                        <h2 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold gold-gradient-text tracking-wide mb-6 sm:mb-8 animate-reveal">
+                            VARIABLES FOR STRINGS
+                        </h2>
+                        <div class="max-w-3xl mx-auto space-y-3 sm:space-y-4 text-base sm:text-xl md:text-[1.35rem] text-stone-800 font-medium leading-relaxed bg-white/75 p-5 sm:p-8 rounded-2xl border border-gold-200 shadow-sm">
+                            <p class="font-bold text-gold-700 text-lg sm:text-2xl animate-reveal delay-100">String Variable kya hota hai?</p>
+                            <p class="animate-reveal delay-200">String ka matlab hota hai text, words ya sentences.</p>
+                            <p class="animate-reveal delay-300">JavaScript mein jab hum kisi variable mein naam, shehar ya koi message save karte hain to usay String kehte hain.</p>
+                            <p class="animate-reveal delay-400 text-stone-900 font-semibold pt-1">String ko hamesha single ya double quotation marks mein likha jata hai.</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 7
+            {
+                id: 7,
+                title: "EXAMPLE: (Strings)",
+                decorLayout: "allCorners",
+                render: () => `
+                    <div>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-bold gold-gradient-text tracking-wide text-center mb-6 sm:mb-10 animate-reveal">
+                            EXAMPLE:
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
+                            <!-- Left Column -->
+                            <div class="bg-white/80 p-5 sm:p-6 rounded-2xl border border-gold-200 shadow-sm text-lg sm:text-2xl text-stone-800 font-medium leading-relaxed animate-reveal delay-100">
+                                Misal ke taur par agar hum kisi person ka naam Ali save karna chahte hain to hum likhenge:
+                            </div>
+
+                            <!-- Right Column Code Snippets -->
+                            <div class="bg-stone-900 text-stone-100 p-5 sm:p-6 rounded-2xl border-2 border-gold-400 shadow-lg space-y-3 animate-reveal delay-200">
+                                <div class="font-mono text-sm sm:text-lg space-y-2.5">
+                                    <p><span class="text-amber-400">let</span> name = <span class="text-emerald-300">"Ali"</span>;</p>
+                                    <p><span class="text-amber-400">let</span> city = <span class="text-emerald-300">"Karachi"</span>;</p>
+                                    <p><span class="text-amber-400">let</span> message = <span class="text-emerald-300">"Hello World"</span>;</p>
+                                </div>
+                                <div class="pt-3 border-t border-stone-700 flex justify-end">
+                                    <button onclick="runSlide7Demo()" class="px-4 py-1.5 rounded-xl btn-gold text-white font-sans font-semibold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                                        Run Output
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 8
+            {
+                id: 8,
+                title: "VARIABLES FOR NUMBERS",
+                decorLayout: "cover",
+                render: () => `
+                    <div>
+                        <h2 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold gold-gradient-text tracking-wide text-center mb-6 sm:mb-10 animate-reveal">
+                            VARIABLES FOR NUMBERS
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
+                            <!-- Left Column Code Snippets -->
+                            <div class="bg-stone-900 text-stone-100 p-5 sm:p-6 rounded-2xl border-2 border-gold-400 shadow-lg space-y-3 animate-reveal delay-100">
+                                <div class="font-mono text-sm sm:text-lg space-y-2">
+                                    <p><span class="text-amber-400">let</span> num1 = <span class="text-sky-300">10</span>;</p>
+                                    <p><span class="text-amber-400">let</span> num2 = <span class="text-sky-300">20</span>;</p>
+                                    <p><span class="text-amber-400">let</span> result = num1 + num2;</p>
+                                    <p><span class="text-amber-300">alert</span>(result);</p>
+                                </div>
+                                <div class="pt-3 border-t border-stone-700 flex justify-end">
+                                    <button onclick="runSlide8Demo()" class="px-4 py-1.5 rounded-xl btn-gold text-white font-sans font-semibold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                                        Run Code (alert(result))
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Right Column Explanation -->
+                            <div class="bg-white/80 p-5 sm:p-6 rounded-2xl border border-gold-200 shadow-sm text-lg sm:text-2xl text-stone-800 font-medium leading-relaxed animate-reveal delay-200">
+                                JavaScript ki madad se hum addition, subtraction, multiplication aur division kar sakte hain.
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 9
+            {
+                id: 9,
+                title: "CONCLUSION",
+                decorLayout: "leftRibbonRightMandala",
+                render: () => `
+                    <div class="max-w-3xl mx-auto">
+                        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold gold-gradient-text tracking-wide text-center sm:text-left mb-4 sm:mb-6 animate-reveal">
+                            CONCLUSION
+                        </h2>
+                        <div class="bg-white/80 p-5 sm:p-7 rounded-2xl border border-gold-200 shadow-sm space-y-3 sm:space-y-4 text-base sm:text-xl text-stone-800 font-medium leading-relaxed">
+                            <p class="animate-reveal delay-100">Aaj humne JavaScript ke 3 important topics ke bare mein seekha.</p>
+                            <ol class="space-y-2 pl-2 sm:pl-4 animate-reveal delay-200">
+                                <li><span class="font-bold text-gold-700">1. Alerts:</span> Screen par message show karne ke liye.</li>
+                                <li><span class="font-bold text-gold-700">2. String Variables:</span> Words aur sentences save karne ke liye.</li>
+                                <li><span class="font-bold text-gold-700">3. Number Variables:</span> Numbers save karne aur calculations karne ke liye.</li>
+                            </ol>
+                            <p class="animate-reveal delay-300 pt-1">JavaScript web development ke liye aik bohat important programming language hai.</p>
+                            <p class="animate-reveal delay-400 font-bold text-gold-700 text-lg sm:text-2xl pt-1">
+                                Thank you everyone for listening to my presentation!
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 10
+            {
+                id: 10,
+                title: "THANK YOU",
+                decorLayout: "cover",
+                render: () => `
+                    <div class="text-center py-10 sm:py-16">
+                        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold gold-gradient-text tracking-widest animate-reveal">
+                            THANK YOU
+                        </h1>
+                        <div class="w-28 sm:w-44 h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-6 animate-reveal delay-200"></div>
+                    </div>
+                `
+            }
+        ];
+
+        // State Management
+        let currentSlideIndex = 0;
+        let isGridView = false;
+
+        // DOM Elements
+        const slideContentEl = document.getElementById('slideContent');
+        const decorationsLayerEl = document.getElementById('decorationsLayer');
+        const slideCounterEl = document.getElementById('slideCounter');
+        const progressBarEl = document.getElementById('progressBar');
+        const dotsContainerEl = document.getElementById('dotsContainer');
+        const prevBtnEl = document.getElementById('prevBtn');
+        const nextBtnEl = document.getElementById('nextBtn');
+        const singleSlideStageEl = document.getElementById('singleSlideStage');
+        const gridOverviewStageEl = document.getElementById('gridOverviewStage');
+        const gridCardsContainerEl = document.getElementById('gridCardsContainer');
+        const presentationControlsEl = document.getElementById('presentationControls');
+        const viewBtnTextEl = document.getElementById('viewBtnText');
+
+        /**
+         * Renders decorative golden borders & mandalas per slide layout
+         */
+        function renderDecorations(layout) {
+            let html = '';
+            if (layout === 'cover' || layout === 'allCorners') {
+                html = `
+                    <div class="absolute top-0 left-0 w-32 sm:w-52 h-24 sm:h-36 opacity-90">${SVG_ASSETS.topLeftCorner}</div>
+                    <div class="absolute bottom-0 right-0 w-32 sm:w-52 h-24 sm:h-36 opacity-90">${SVG_ASSETS.bottomRightCorner}</div>
+                    <div class="absolute -top-12 right-6 sm:right-14 w-28 h-28 sm:w-40 sm:h-40 opacity-85 mandala-spin">${SVG_ASSETS.mandala}</div>
+                    <div class="absolute -bottom-12 left-6 sm:left-14 w-28 h-28 sm:w-40 sm:h-40 opacity-85 mandala-spin-reverse">${SVG_ASSETS.mandala}</div>
+                `;
+            } else if (layout === 'leftRibbonRightMandala') {
+                html = `
+                    <div class="absolute top-0 left-0 w-28 sm:w-44 h-24 sm:h-36 opacity-90">${SVG_ASSETS.topLeftCorner}</div>
+                    <div class="absolute bottom-0 right-0 w-28 sm:w-44 h-24 sm:h-36 opacity-90">${SVG_ASSETS.bottomRightCorner}</div>
+                    <div class="hidden sm:block absolute top-1/2 -translate-y-1/2 right-4 md:right-8 w-28 h-28 md:w-36 md:h-36 opacity-85 mandala-spin">${SVG_ASSETS.mandala}</div>
+                `;
+            } else if (layout === 'sideCurves' || layout === 'topMandala') {
+                html = `
+                    <div class="absolute top-0 left-0 w-28 sm:w-44 h-24 sm:h-36 opacity-85">${SVG_ASSETS.topLeftCorner}</div>
+                    <div class="absolute bottom-0 right-0 w-28 sm:w-44 h-24 sm:h-36 opacity-85">${SVG_ASSETS.bottomRightCorner}</div>
+                    <div class="absolute -top-14 left-10 sm:left-20 w-28 h-28 sm:w-36 sm:h-36 opacity-85 mandala-spin">${SVG_ASSETS.mandala}</div>
+                    <div class="absolute -bottom-14 right-10 sm:right-20 w-28 h-28 sm:w-36 sm:h-36 opacity-85 mandala-spin-reverse">${SVG_ASSETS.mandala}</div>
+                `;
+            }
+            decorationsLayerEl.innerHTML = html;
+        }
+
+        /**
+         * Renders the active slide and updates UI controls
+         */
+        function renderSlide(index) {
+            currentSlideIndex = index;
+            const slide = slidesData[currentSlideIndex];
+
+            // Re-trigger animations by replacing innerHTML
+            renderDecorations(slide.decorLayout);
+            slideContentEl.innerHTML = slide.render();
+
+            // Update Counter & Progress Bar
+            slideCounterEl.textContent = `Slide ${currentSlideIndex + 1} of ${slidesData.length}`;
+            const progressPercent = ((currentSlideIndex + 1) / slidesData.length) * 100;
+            progressBarEl.style.width = `${progressPercent}%`;
+
+            // Update Buttons State
+            prevBtnEl.disabled = currentSlideIndex === 0;
+            if (currentSlideIndex === slidesData.length - 1) {
+                nextBtnEl.innerHTML = `
+                    <span>Restart</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                `;
+            } else {
+                nextBtnEl.innerHTML = `
+                    <span>Next</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                `;
+            }
+
+            // Update Dots
+            updateDots();
+        }
+
+        function updateDots() {
+            dotsContainerEl.innerHTML = slidesData.map((s, idx) => `
+                <button 
+                    onclick="renderSlide(${idx})" 
+                    aria-label="Go to slide ${idx + 1}"
+                    class="h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === currentSlideIndex 
+                        ? 'w-8 bg-gold-500 shadow-sm' 
+                        : 'w-2.5 bg-gold-300/70 hover:bg-gold-400'
+                    }"
+                ></button>
+            `).join('');
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slidesData.length - 1) {
+                renderSlide(currentSlideIndex + 1);
+            } else {
+                renderSlide(0);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                renderSlide(currentSlideIndex - 1);
+            }
+        }
+
+        /**
+         * Toggle between Single Presentation View and All Slides Grid Overview
+         */
+        function toggleGridView() {
+            isGridView = !isGridView;
+            if (isGridView) {
+                singleSlideStageEl.classList.add('hidden');
+                presentationControlsEl.classList.add('hidden');
+                gridOverviewStageEl.classList.remove('hidden');
+                viewBtnTextEl.textContent = 'Present View';
+                renderGridCards();
+            } else {
+                gridOverviewStageEl.classList.add('hidden');
+                singleSlideStageEl.classList.remove('hidden');
+                presentationControlsEl.classList.remove('hidden');
+                viewBtnTextEl.textContent = 'All Slides';
+                renderSlide(currentSlideIndex);
+            }
+        }
+
+        function renderGridCards() {
+            gridCardsContainerEl.innerHTML = slidesData.map((slide, idx) => `
+                <div onclick="selectSlideFromGrid(${idx})" class="group relative rounded-2xl slide-geometric-bg border-2 ${idx === currentSlideIndex ? 'border-gold-500 ring-4 ring-gold-300/40' : 'border-gold-300/80'} p-5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between min-h-[190px] overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-0.5 rounded-full bg-gold-100 border border-gold-300 text-gold-700 text-xs font-bold">
+                            Slide ${idx + 1}
+                        </span>
+                        <span class="text-xs font-semibold text-gold-600 group-hover:translate-x-1 transition-transform">
+                            Open →
+                        </span>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold gold-gradient-text line-clamp-2 mb-2">
+                        ${slide.title}
+                    </h3>
+                    <div class="w-12 h-0.5 bg-gold-400/60 rounded-full"></div>
+                </div>
+            `).join('');
+        }
+
+        function selectSlideFromGrid(index) {
+            currentSlideIndex = index;
+            toggleGridView();
+        }
+
+        /**
+         * Interactive Code Demos (Safe Custom Modal Pop-ups)
+         */
+        function openOutputModal(title, htmlBody) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalContent').innerHTML = htmlBody;
+            const modal = document.getElementById('customOutputModal');
+            const box = document.getElementById('modalBox');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                box.classList.remove('scale-95');
+                box.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeOutputModal() {
+            const modal = document.getElementById('customOutputModal');
+            const box = document.getElementById('modalBox');
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        function runSlide5Demo() {
+            openOutputModal(
+                'Browser Alert Pop-up Box',
+                `<div class="text-center py-2">
+                    <div class="w-12 h-12 rounded-full bg-gold-100 border border-gold-400 text-gold-600 flex items-center justify-center mx-auto mb-3 text-2xl">🔔</div>
+                    <p class="text-xl font-bold text-stone-900">Welcome to JavaScript!</p>
+                    <p class="text-xs text-stone-500 mt-2 font-mono">Triggered by: alert("Welcome to JavaScript!");</p>
+                </div>`
+            );
+        }
+
+        function runSlide7Demo() {
+            openOutputModal(
+                'Stored String Variables Output',
+                `<div class="space-y-2.5 text-sm sm:text-base">
+                    <div class="flex justify-between items-center p-2.5 rounded-xl bg-white border border-gold-200">
+                        <span class="font-mono text-gold-700 font-semibold">name</span>
+                        <span class="font-mono bg-emerald-50 text-emerald-800 px-2.5 py-0.5 rounded border border-emerald-200">"Ali"</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2.5 rounded-xl bg-white border border-gold-200">
+                        <span class="font-mono text-gold-700 font-semibold">city</span>
+                        <span class="font-mono bg-emerald-50 text-emerald-800 px-2.5 py-0.5 rounded border border-emerald-200">"Karachi"</span>
+                    </div>
+                    <div class="flex justify-between items-center p-2.5 rounded-xl bg-white border border-gold-200">
+                        <span class="font-mono text-gold-700 font-semibold">message</span>
+                        <span class="font-mono bg-emerald-50 text-emerald-800 px-2.5 py-0.5 rounded border border-emerald-200">"Hello World"</span>
+                    </div>
+                </div>`
+            );
+        }
+
+        function runSlide8Demo() {
+            const num1 = 10;
+            const num2 = 20;
+            const result = num1 + num2;
+            openOutputModal(
+                'Alert Pop-up: alert(result)',
+                `<div class="text-center py-2">
+                    <p class="text-xs uppercase tracking-wider text-gold-700 font-bold mb-1">Calculation Result (10 + 20)</p>
+                    <div class="text-4xl font-serif font-bold gold-gradient-text my-2">${result}</div>
+                    <p class="text-xs text-stone-500 font-mono">alert(result) displayed: 30</p>
+                </div>`
+            );
+        }
+
+        /**
+         * Keyboard Navigation (Left, Right, Space, Escape)
+         */
+        document.addEventListener('keydown', (e) => {
+            const modalOpen = !document.getElementById('customOutputModal').classList.contains('hidden');
+            if (modalOpen) {
+                if (e.key === 'Escape' || e.key === 'Enter') closeOutputModal();
+                return;
+            }
+            if (isGridView) return;
+
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        /**
+         * Touch Swipe Support for Mobile & Tablet Devices
+         */
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const slideCardEl = document.getElementById('slideCard');
+
+        slideCardEl.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        slideCardEl.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const swipeThreshold = 50;
+            if (touchStartX - touchEndX > swipeThreshold) {
+                nextSlide();
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                prevSlide();
+            }
+        }, { passive: true });
+
+        // Initialize First Slide on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSlide(0);
+        });
+    </script>
+</body>
+</html>

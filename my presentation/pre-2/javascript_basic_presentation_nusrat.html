@@ -1,0 +1,1987 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Basic Presentation - Nusrat</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        /* Unified Royal Emerald Teal & Champagne Gold Palette */
+        --bg-midnight-start: #062328;
+        --bg-midnight-end: #0b3942;
+        --bar-emerald-bg: rgba(7, 42, 48, 0.94);
+
+        /* Card Surface (Identical for all 10 cards) */
+        --card-mint-start: #f4fbf9;
+        --card-mint-end: #e6f4f0;
+        --card-border-gold: rgba(212, 175, 55, 0.55);
+        --card-border-teal: rgba(13, 92, 99, 0.25);
+
+        /* Accents & Typography */
+        --teal-primary: #0d5c63;
+        --teal-secondary: #147a82;
+        --teal-light-tint: rgba(13, 92, 99, 0.08);
+        --gold-rich: #b88c1e;
+        --gold-champagne: #d4af37;
+        --gold-bright: #f0d78c;
+        --text-charcoal: #132a2e;
+        --text-muted-slate: #2b4c52;
+
+        /* Code Terminal */
+        --code-petrol-bg: #0a2e33;
+        --code-petrol-border: #147a82;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: radial-gradient(
+          circle at 50% 25%,
+          var(--bg-midnight-end) 0%,
+          var(--bg-midnight-start) 100%
+        );
+        color: var(--text-charcoal);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+        margin: 0;
+      }
+
+      /* ================= NAVBAR ================= */
+      .pres-navbar {
+        background: var(--bar-emerald-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        z-index: 1030;
+      }
+
+      .brand-emblem {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(
+          135deg,
+          var(--teal-primary),
+          var(--teal-secondary)
+        );
+        border: 1.5px solid var(--gold-champagne);
+        color: var(--gold-bright);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Cinzel", serif;
+        font-weight: 800;
+        font-size: 1.05rem;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      }
+
+      .pres-navbar .navbar-brand {
+        font-family: "Cinzel", serif;
+        font-weight: 700;
+        color: #f4fbf9 !important;
+        letter-spacing: 0.04em;
+        font-size: 1.1rem;
+      }
+
+      .pres-navbar .navbar-brand span {
+        color: var(--gold-champagne);
+      }
+
+      .nav-chapter-btn {
+        color: #d7ece8 !important;
+        font-size: 0.85rem;
+        font-weight: 500;
+        padding: 0.4rem 0.75rem !important;
+        border-radius: 8px;
+        transition: all 0.25s ease;
+        border: 1px solid transparent;
+      }
+
+      .nav-chapter-btn:hover,
+      .nav-chapter-btn.active {
+        color: var(--gold-bright) !important;
+        background: rgba(20, 122, 130, 0.35);
+        border-color: rgba(212, 175, 55, 0.45);
+      }
+
+      .slide-counter-pill {
+        background: rgba(13, 92, 99, 0.55);
+        border: 1px solid var(--gold-champagne);
+        color: var(--gold-bright);
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 50px;
+        letter-spacing: 0.03em;
+      }
+
+      .btn-gold-outline {
+        color: var(--gold-bright);
+        border: 1px solid rgba(212, 175, 55, 0.6);
+        background: rgba(13, 92, 99, 0.35);
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.25s ease;
+      }
+
+      .btn-gold-outline:hover {
+        background: linear-gradient(
+          135deg,
+          var(--gold-rich),
+          var(--gold-champagne)
+        );
+        color: #062328;
+        border-color: var(--gold-bright);
+        transform: translateY(-1px);
+      }
+
+      /* ================= STAGE & UNIFIED CARD ================= */
+      .presentation-stage {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem 1rem;
+        position: relative;
+      }
+
+      /* Unified Card Theme Applied Identically to All 10 Cards */
+      .slide-card {
+        display: none;
+        width: 100%;
+        max-width: 1060px;
+        min-height: 550px;
+        background: linear-gradient(
+          145deg,
+          var(--card-mint-start) 0%,
+          var(--card-mint-end) 100%
+        );
+        border-radius: 22px;
+        border: 2px solid var(--card-border-gold);
+        box-shadow:
+          0 25px 60px rgba(2, 14, 17, 0.65),
+          0 0 0 1px rgba(20, 122, 130, 0.3),
+          inset 0 0 40px rgba(20, 122, 130, 0.06);
+        position: relative;
+        overflow: hidden;
+        padding: 2.75rem 3.25rem;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .slide-card.active {
+        display: flex;
+        animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes cardReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(18px) scale(0.985);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Subtle Geometric Diamond Lattice inside Card */
+      .card-lattice-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(45deg, rgba(13, 92, 99, 0.055) 1px, transparent 1px),
+          linear-gradient(-45deg, rgba(13, 92, 99, 0.055) 1px, transparent 1px);
+        background-size: 56px 56px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Refined Teal-Gold Inner Frame */
+      .card-inner-frame {
+        position: absolute;
+        inset: 14px;
+        border: 1.5px solid rgba(13, 92, 99, 0.22);
+        border-radius: 14px;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .card-inner-frame::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        border-radius: 10px;
+      }
+
+      /* Decorative Corner Ribbons & Mandalas (Unified on Every Card) */
+      .corner-ribbon-tl {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 240px;
+        height: 150px;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .corner-ribbon-br {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 240px;
+        height: 150px;
+        transform: rotate(180deg);
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .mandala-ornament {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        opacity: 0.88;
+        pointer-events: none;
+        z-index: 2;
+        animation: slowSpin 38s linear infinite;
+        filter: drop-shadow(0 4px 10px rgba(13, 92, 99, 0.2));
+      }
+
+      .mandala-tr {
+        top: -42px;
+        right: 45px;
+      }
+
+      .mandala-bl {
+        bottom: -42px;
+        left: 45px;
+      }
+
+      .mandala-center-right {
+        right: 35px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 145px;
+        height: 145px;
+        animation: slowSpinCenter 42s linear infinite;
+      }
+
+      @keyframes slowSpin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes slowSpinCenter {
+        from {
+          transform: translateY(-50%) rotate(0deg);
+        }
+        to {
+          transform: translateY(-50%) rotate(360deg);
+        }
+      }
+
+      /* Card Content Layer */
+      .slide-content {
+        position: relative;
+        z-index: 5;
+        width: 100%;
+      }
+
+      /* Staggered Entry Animations */
+      .slide-card.active .anim-item {
+        opacity: 0;
+        animation: fadeUpItem 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .slide-card.active .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .slide-card.active .delay-2 {
+        animation-delay: 0.22s;
+      }
+      .slide-card.active .delay-3 {
+        animation-delay: 0.34s;
+      }
+      .slide-card.active .delay-4 {
+        animation-delay: 0.46s;
+      }
+      .slide-card.active .delay-5 {
+        animation-delay: 0.58s;
+      }
+
+      @keyframes fadeUpItem {
+        0% {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Typography inside Cards */
+      .slide-heading {
+        font-family: "Cinzel", serif;
+        font-weight: 700;
+        background: linear-gradient(
+          135deg,
+          var(--teal-primary) 0%,
+          var(--teal-secondary) 55%,
+          var(--gold-rich) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        position: relative;
+        display: inline-block;
+      }
+
+      .heading-underline {
+        width: 110px;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--teal-primary),
+          var(--gold-champagne),
+          var(--teal-primary)
+        );
+        border-radius: 3px;
+        margin: 0.5rem auto 1.5rem auto;
+      }
+
+      .heading-underline-left {
+        width: 110px;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--teal-primary),
+          var(--gold-champagne)
+        );
+        border-radius: 3px;
+        margin: 0.4rem 0 1.4rem 0;
+      }
+
+      .slide-body-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.25rem, 2.2vw, 1.62rem);
+        font-weight: 600;
+        color: var(--text-charcoal);
+        line-height: 1.65;
+      }
+
+      .slide-subtitle {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+        font-weight: 600;
+        color: var(--teal-primary);
+        letter-spacing: 0.02em;
+      }
+
+      /* Topic Pill Cards inside Slide 3 & 9 */
+      .topic-row-box {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(13, 92, 99, 0.22);
+        border-left: 4px solid var(--gold-champagne);
+        border-radius: 12px;
+        padding: 0.75rem 1.25rem;
+        box-shadow: 0 4px 12px rgba(13, 92, 99, 0.06);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .topic-row-box:hover {
+        transform: translateX(6px);
+        box-shadow: 0 6px 18px rgba(13, 92, 99, 0.12);
+      }
+
+      .topic-num-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--teal-primary),
+          var(--teal-secondary)
+        );
+        color: var(--gold-bright);
+        border: 1.5px solid var(--gold-champagne);
+        font-family: "Cinzel", serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      /* Bullet Box on Slide 4 */
+      .bullet-card {
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(13, 92, 99, 0.2);
+        border-left: 4px solid var(--teal-primary);
+        border-radius: 14px;
+        padding: 1rem 1.4rem;
+        box-shadow: 0 4px 14px rgba(13, 92, 99, 0.06);
+      }
+
+      .gold-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--gold-champagne),
+          var(--gold-rich)
+        );
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+        flex-shrink: 0;
+        margin-top: 0.55rem;
+      }
+
+      /* Sleek Dark Petrol Code Terminal (Unified across Code Slides) */
+      .code-terminal {
+        background: var(--code-petrol-bg);
+        border: 1.5px solid var(--code-petrol-border);
+        border-radius: 14px;
+        padding: 1.15rem 1.4rem;
+        box-shadow: 0 12px 28px rgba(6, 35, 40, 0.28);
+        font-family: "Fira Code", monospace;
+        color: #e6f4f0;
+        position: relative;
+      }
+
+      .terminal-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      }
+
+      .term-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .code-keyword {
+        color: #f0d78c;
+        font-weight: 500;
+      }
+      .code-var {
+        color: #7ee8df;
+      }
+      .code-string {
+        color: #a7f3d0;
+      }
+      .code-num {
+        color: #fcd34d;
+      }
+      .code-func {
+        color: #67e8f9;
+        font-weight: 500;
+      }
+
+      /* Interactive Run/Test Button */
+      .btn-run-demo {
+        background: linear-gradient(
+          135deg,
+          var(--teal-primary) 0%,
+          var(--teal-secondary) 100%
+        );
+        color: var(--gold-bright);
+        border: 1.5px solid var(--gold-champagne);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.55rem 1.25rem;
+        border-radius: 50px;
+        box-shadow: 0 6px 16px rgba(13, 92, 99, 0.28);
+        transition: all 0.25s ease;
+      }
+
+      .btn-run-demo:hover {
+        background: linear-gradient(
+          135deg,
+          var(--gold-rich) 0%,
+          var(--gold-champagne) 100%
+        );
+        color: #062328;
+        border-color: var(--teal-primary);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(184, 140, 30, 0.35);
+      }
+
+      /* Side Floating Navigation Arrows on Desktop */
+      .side-nav-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(7, 42, 48, 0.85);
+        border: 1.5px solid var(--gold-champagne);
+        color: var(--gold-bright);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        cursor: pointer;
+        z-index: 20;
+        transition: all 0.25s ease;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      }
+
+      .side-nav-arrow:hover:not(:disabled) {
+        background: var(--gold-champagne);
+        color: #062328;
+        transform: translateY(-50%) scale(1.08);
+      }
+
+      .side-nav-arrow:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      .side-nav-prev {
+        left: 1.25rem;
+      }
+      .side-nav-next {
+        right: 1.25rem;
+      }
+
+      /* ================= FOOTER ================= */
+      .pres-footer {
+        background: var(--bar-emerald-bg);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(212, 175, 55, 0.35);
+        padding: 0.75rem 0;
+        z-index: 1020;
+      }
+
+      .pres-progress {
+        height: 6px;
+        background-color: rgba(244, 251, 249, 0.14);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .pres-progress .progress-bar {
+        background: linear-gradient(
+          90deg,
+          var(--teal-secondary),
+          var(--gold-champagne),
+          var(--gold-bright)
+        );
+        transition: width 0.4s ease;
+      }
+
+      .slide-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: rgba(244, 251, 249, 0.28);
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        padding: 0;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .slide-dot:hover {
+        background: var(--gold-champagne);
+        transform: scale(1.2);
+      }
+
+      .slide-dot.active {
+        width: 28px;
+        border-radius: 10px;
+        background: linear-gradient(
+          90deg,
+          var(--gold-rich),
+          var(--gold-bright)
+        );
+        border-color: var(--gold-bright);
+      }
+
+      .btn-footer-nav {
+        background: rgba(13, 92, 99, 0.5);
+        color: #f4fbf9;
+        border: 1px solid rgba(212, 175, 55, 0.55);
+        border-radius: 50px;
+        padding: 0.4rem 1.1rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+      }
+
+      .btn-footer-nav:hover:not(:disabled) {
+        background: linear-gradient(
+          135deg,
+          var(--gold-rich),
+          var(--gold-champagne)
+        );
+        color: #062328;
+        border-color: var(--gold-bright);
+      }
+
+      .btn-footer-nav:disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
+      }
+
+      /* ================= GRID OVERVIEW MODAL / VIEW ================= */
+      .grid-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 22, 26, 0.94);
+        backdrop-filter: blur(10px);
+        z-index: 1050;
+        overflow-y: auto;
+        padding: 2rem 1rem;
+      }
+
+      .grid-overlay.open {
+        display: block;
+        animation: fadeInGrid 0.3s ease;
+      }
+
+      @keyframes fadeInGrid {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .grid-thumb-card {
+        background: linear-gradient(
+          145deg,
+          var(--card-mint-start),
+          var(--card-mint-end)
+        );
+        border: 2px solid var(--card-border-gold);
+        border-radius: 14px;
+        padding: 1.25rem;
+        height: 100%;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.25s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      }
+
+      .grid-thumb-card:hover,
+      .grid-thumb-card.active-thumb {
+        transform: translateY(-5px);
+        border-color: var(--gold-bright);
+        box-shadow: 0 12px 28px rgba(212, 175, 55, 0.35);
+      }
+
+      .thumb-badge {
+        background: var(--teal-primary);
+        color: var(--gold-bright);
+        border: 1px solid var(--gold-champagne);
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.2rem 0.65rem;
+        border-radius: 50px;
+      }
+
+      /* ================= CUSTOM DEMO MODAL ================= */
+      .custom-demo-modal .modal-content {
+        background: linear-gradient(
+          145deg,
+          var(--card-mint-start),
+          var(--card-mint-end)
+        );
+        border: 2px solid var(--gold-champagne);
+        border-radius: 18px;
+        color: var(--text-charcoal);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      }
+
+      .custom-demo-modal .modal-header {
+        background: linear-gradient(
+          135deg,
+          var(--teal-primary),
+          var(--teal-secondary)
+        );
+        color: var(--gold-bright);
+        border-bottom: 1.5px solid var(--gold-champagne);
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+      }
+
+      .custom-demo-modal .btn-close {
+        filter: invert(1) brightness(1.8);
+      }
+
+      /* ================= RESPONSIVE ADJUSTMENTS ================= */
+      @media (max-width: 991.98px) {
+        .slide-card {
+          padding: 2.2rem 2rem;
+          min-height: 490px;
+        }
+        .side-nav-arrow {
+          display: none !important;
+        }
+        .mandala-center-right {
+          width: 95px;
+          height: 95px;
+          opacity: 0.35;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .slide-card {
+          padding: 1.75rem 1.25rem;
+          min-height: 440px;
+          border-radius: 16px;
+        }
+        .corner-ribbon-tl,
+        .corner-ribbon-br {
+          width: 150px;
+          height: 95px;
+        }
+        .mandala-ornament {
+          width: 95px;
+          height: 95px;
+        }
+        .slide-body-text {
+          font-size: 1.15rem;
+          line-height: 1.5;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Reusable SVG Definitions for Unified Teal & Champagne Gold Ornaments -->
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="tealGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0d5c63" />
+          <stop offset="50%" stop-color="#147a82" />
+          <stop offset="100%" stop-color="#d4af37" />
+        </linearGradient>
+        <linearGradient
+          id="champagneGoldGrad"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="100%"
+        >
+          <stop offset="0%" stop-color="#b88c1e" />
+          <stop offset="50%" stop-color="#e6c665" />
+          <stop offset="100%" stop-color="#b88c1e" />
+        </linearGradient>
+        <g id="cornerRibbonSVG">
+          <path
+            d="M0,0 L240,0 C175,38 115,30 68,68 C28,100 32,128 0,150 Z"
+            fill="url(#tealGoldGrad)"
+            opacity="0.16"
+          />
+          <path
+            d="M0,0 L215,0 C158,32 104,25 60,60 C24,88 26,115 0,134"
+            fill="none"
+            stroke="url(#champagneGoldGrad)"
+            stroke-width="4"
+          />
+          <path
+            d="M0,0 L180,0 C130,24 85,20 48,48 C18,72 20,94 0,108"
+            fill="none"
+            stroke="#0d5c63"
+            stroke-width="1.5"
+            opacity="0.45"
+          />
+        </g>
+        <g id="mandalaSVG">
+          <circle
+            cx="100"
+            cy="100"
+            r="88"
+            fill="none"
+            stroke="url(#champagneGoldGrad)"
+            stroke-width="2"
+            stroke-dasharray="6 4"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="70"
+            fill="none"
+            stroke="#0d5c63"
+            stroke-width="1.8"
+            opacity="0.65"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="50"
+            fill="none"
+            stroke="url(#champagneGoldGrad)"
+            stroke-width="2.2"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r="28"
+            fill="rgba(13, 92, 99, 0.12)"
+            stroke="#0d5c63"
+            stroke-width="1.5"
+          />
+          <polygon
+            points="100,12 122,78 188,100 122,122 100,188 78,122 12,100 78,78"
+            fill="none"
+            stroke="url(#champagneGoldGrad)"
+            stroke-width="2"
+          />
+          <polygon
+            points="100,12 122,78 188,100 122,122 100,188 78,122 12,100 78,78"
+            fill="none"
+            stroke="#0d5c63"
+            stroke-width="1.5"
+            transform="rotate(45 100 100)"
+          />
+          <circle cx="100" cy="100" r="10" fill="url(#champagneGoldGrad)" />
+        </g>
+      </defs>
+    </svg>
+
+    <!-- ================= BOOTSTRAP NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg pres-navbar sticky-top">
+      <div class="container-fluid px-3 px-lg-4">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2"
+          href="#"
+          onclick="
+            goToSlide(0);
+            return false;
+          "
+        >
+          <div class="brand-emblem">JS</div>
+          <div>JAVASCRIPT <span>BASIC</span></div>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <span class="slide-counter-pill" id="navSlideCounter"
+            >Slide 1 / 10</span
+          >
+          <button
+            class="btn btn-gold-outline px-2 px-sm-3 py-1"
+            onclick="toggleGridView()"
+            title="All Slides Overview"
+          >
+            <i class="bi bi-grid-3x3-gap-fill me-1"></i
+            ><span class="d-none d-sm-inline">All Slides</span>
+          </button>
+          <button
+            class="btn btn-gold-outline px-2 py-1 d-none d-md-inline-flex"
+            onclick="toggleFullscreen()"
+            title="Toggle Fullscreen"
+          >
+            <i class="bi bi-arrows-fullscreen" id="fsIcon"></i>
+          </button>
+          <button
+            class="navbar-toggler border-warning text-warning ms-1"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#presNavMenu"
+            aria-controls="presNavMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="bi bi-list fs-4"></i>
+          </button>
+        </div>
+
+        <div
+          class="collapse navbar-collapse order-lg-2 justify-content-center"
+          id="presNavMenu"
+        >
+          <ul class="navbar-nav gap-1 my-2 my-lg-0">
+            <li class="nav-item">
+              <button
+                class="nav-link nav-chapter-btn"
+                data-chapter="0"
+                onclick="goToSlide(0)"
+              >
+                Title
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link nav-chapter-btn"
+                data-chapter="1"
+                onclick="goToSlide(1)"
+              >
+                Intro
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link nav-chapter-btn"
+                data-chapter="2"
+                onclick="goToSlide(2)"
+              >
+                Topics
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link nav-chapter-btn"
+                data-chapter="3"
+                onclick="goToSlide(3)"
+              >
+                Alerts
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link nav-chapter-btn"
+                data-chapter="5"
+                onclick="goToSlide(5)"
+              >
+                Strings
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link nav-chapter-btn"
+                data-chapter="7"
+                onclick="goToSlide(7)"
+              >
+                Numbers
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link nav-chapter-btn"
+                data-chapter="8"
+                onclick="goToSlide(8)"
+              >
+                Conclusion
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ================= MAIN PRESENTATION STAGE ================= -->
+    <main class="presentation-stage" id="presentationStage">
+      <!-- Side Floating Arrows -->
+      <button
+        class="side-nav-arrow side-nav-prev"
+        id="sidePrevBtn"
+        onclick="prevSlide()"
+        aria-label="Previous Slide"
+      >
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <button
+        class="side-nav-arrow side-nav-next"
+        id="sideNextBtn"
+        onclick="nextSlide()"
+        aria-label="Next Slide"
+      >
+        <i class="bi bi-chevron-right"></i>
+      </button>
+
+      <!-- ==================== SLIDE 1: TITLE ==================== -->
+      <section class="slide-card active" data-slide="0">
+        <div class="card-lattice-bg"></div>
+        <div class="card-inner-frame"></div>
+        <svg class="corner-ribbon-tl" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="corner-ribbon-br" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-tr" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-bl" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+
+        <div class="slide-content text-center">
+          <div class="anim-item delay-1 mb-2">
+            <span
+              class="badge rounded-pill px-3 py-2"
+              style="
+                background: rgba(13, 92, 99, 0.12);
+                color: var(--teal-primary);
+                border: 1px solid var(--gold-champagne);
+                font-size: 0.85rem;
+                letter-spacing: 0.08em;
+              "
+            >
+              PRESENTATION BY NUSRAT
+            </span>
+          </div>
+          <h1 class="slide-heading display-4 fw-bold anim-item delay-2 mb-2">
+            JAVASCRIPT BASIC
+          </h1>
+          <div class="heading-underline anim-item delay-2"></div>
+          <p class="slide-subtitle anim-item delay-3 mb-0">
+            Alert, Variable for string and Number
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: INTRODUCTION ==================== -->
+      <section class="slide-card" data-slide="1">
+        <div class="card-lattice-bg"></div>
+        <div class="card-inner-frame"></div>
+        <svg class="corner-ribbon-tl" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="corner-ribbon-br" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg
+          class="mandala-ornament mandala-center-right d-none d-md-block"
+          viewBox="0 0 200 200"
+        >
+          <use href="#mandalaSVG" />
+        </svg>
+
+        <div class="slide-content">
+          <div class="row align-items-center">
+            <div class="col-md-9 text-center text-md-start">
+              <h2 class="slide-heading display-5 anim-item delay-1">
+                INTRODUCTION
+              </h2>
+              <div
+                class="heading-underline-left mx-auto mx-md-0 anim-item delay-1"
+              ></div>
+
+              <div class="slide-body-text mt-3">
+                <p
+                  class="anim-item delay-2 mb-2 fw-bold"
+                  style="color: var(--teal-primary)"
+                >
+                  Assalam-o-Alaikum everyone!
+                </p>
+                <p class="anim-item delay-3 mb-2">
+                  Mera naam <strong>Nusrat</strong> hai.
+                </p>
+                <p class="anim-item delay-4 mb-0">
+                  Aaj main aapke samne JavaScript ke 3 important<br
+                    class="d-none d-sm-inline"
+                  />
+                  chapters par presentation dene ja rahi hoon.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: TOPICS ==================== -->
+      <section class="slide-card" data-slide="2">
+        <div class="card-lattice-bg"></div>
+        <div class="card-inner-frame"></div>
+        <svg class="corner-ribbon-tl" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="corner-ribbon-br" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-tr" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-bl" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+
+        <div class="slide-content text-center">
+          <h2 class="slide-heading h1 anim-item delay-1">
+            HAMARE AAJ KE TOPICS HAIN:
+          </h2>
+          <div class="heading-underline anim-item delay-1"></div>
+
+          <div class="mx-auto mt-3" style="max-width: 560px">
+            <div
+              class="topic-row-box d-flex align-items-center gap-3 mb-3 anim-item delay-2 text-start"
+            >
+              <span class="topic-num-badge">1.</span>
+              <span class="slide-body-text mb-0">Alerts</span>
+            </div>
+            <div
+              class="topic-row-box d-flex align-items-center gap-3 mb-3 anim-item delay-3 text-start"
+            >
+              <span class="topic-num-badge">2.</span>
+              <span class="slide-body-text mb-0">Variables for Strings</span>
+            </div>
+            <div
+              class="topic-row-box d-flex align-items-center gap-3 anim-item delay-4 text-start"
+            >
+              <span class="topic-num-badge">3.</span>
+              <span class="slide-body-text mb-0">Variables for Numbers</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: ALERTS ==================== -->
+      <section class="slide-card" data-slide="3">
+        <div class="card-lattice-bg"></div>
+        <div class="card-inner-frame"></div>
+        <svg class="corner-ribbon-tl" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="corner-ribbon-br" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-tr" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-bl" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+
+        <div class="slide-content">
+          <div class="text-center mb-3">
+            <h2 class="slide-heading display-5 anim-item delay-1">ALERTS</h2>
+            <div class="heading-underline anim-item delay-1"></div>
+          </div>
+
+          <div
+            class="mx-auto d-flex flex-column gap-3"
+            style="max-width: 820px"
+          >
+            <div
+              class="bullet-card d-flex align-items-start gap-3 anim-item delay-2"
+            >
+              <span class="gold-dot"></span>
+              <p class="slide-body-text mb-0">
+                Alert JavaScript ka aik function hai jis ki madad se hum user ko
+                koi message dikha sakte hain.
+              </p>
+            </div>
+            <div
+              class="bullet-card d-flex align-items-start gap-3 anim-item delay-3"
+            >
+              <span class="gold-dot"></span>
+              <p class="slide-body-text mb-0">
+                Jab hum alert use karte hain to screen par aik chhota sa pop-up
+                box show hota hai.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: ALERTS EXAMPLE ==================== -->
+      <section class="slide-card" data-slide="4">
+        <div class="card-lattice-bg"></div>
+        <div class="card-inner-frame"></div>
+        <svg class="corner-ribbon-tl" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="corner-ribbon-br" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg
+          class="mandala-ornament mandala-center-right d-none d-lg-block"
+          viewBox="0 0 200 200"
+        >
+          <use href="#mandalaSVG" />
+        </svg>
+
+        <div class="slide-content">
+          <div class="text-center mb-3">
+            <h2 class="slide-heading display-5 anim-item delay-1">EXAMPLE:</h2>
+            <div class="heading-underline anim-item delay-1"></div>
+          </div>
+
+          <div class="mx-auto" style="max-width: 720px">
+            <div class="code-terminal mb-3 anim-item delay-2">
+              <div class="terminal-header justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="term-dot bg-danger"></span>
+                  <span class="term-dot bg-warning"></span>
+                  <span class="term-dot bg-success"></span>
+                  <span class="ms-2 small" style="color: #9ed4ce"
+                    >alert-demo.js</span
+                  >
+                </div>
+                <button
+                  class="btn btn-run-demo btn-sm py-1 px-3"
+                  onclick="runDemo('Alert Output', 'Welcome to JavaScript!')"
+                >
+                  <i class="bi bi-play-fill me-1"></i>Test Alert
+                </button>
+              </div>
+              <div class="fs-5 text-center py-2">
+                <span class="code-func">alert</span>(<span class="code-string"
+                  >"Welcome to JavaScript!"</span
+                >);
+              </div>
+            </div>
+
+            <div class="bullet-card anim-item delay-3">
+              <p
+                class="slide-body-text mb-1 fw-bold"
+                style="color: var(--teal-primary)"
+              >
+                User ko notification dene ke liye.
+              </p>
+              <p class="slide-body-text mb-0">
+                Misal ke taur par jab hum kisi website par jate hain aur welcome
+                ka message show hota hai to hum Alert use kar sakte hain.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: VARIABLES FOR STRINGS ==================== -->
+      <section class="slide-card" data-slide="5">
+        <div class="card-lattice-bg"></div>
+        <div class="card-inner-frame"></div>
+        <svg class="corner-ribbon-tl" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="corner-ribbon-br" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-tr" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-bl" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+
+        <div class="slide-content text-center">
+          <h2 class="slide-heading h1 anim-item delay-1">
+            VARIABLES FOR STRINGS
+          </h2>
+          <div class="heading-underline anim-item delay-1"></div>
+
+          <div class="mx-auto slide-body-text" style="max-width: 820px">
+            <p
+              class="anim-item delay-2 fw-bold mb-2"
+              style="color: var(--teal-primary)"
+            >
+              String Variable kya hota hai?
+            </p>
+            <p class="anim-item delay-3 mb-2">
+              String ka matlab hota hai text, words ya sentences.
+            </p>
+            <p class="anim-item delay-4 mb-2">
+              JavaScript mein jab hum kisi variable mein naam, shehar ya koi
+              message save karte hain to usay String kehte hain.
+            </p>
+            <p
+              class="anim-item delay-5 mb-0 fw-bold"
+              style="color: var(--gold-rich)"
+            >
+              String ko hamesha single ya double quotation marks mein likha jata
+              hai.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: STRINGS EXAMPLE ==================== -->
+      <section class="slide-card" data-slide="6">
+        <div class="card-lattice-bg"></div>
+        <div class="card-inner-frame"></div>
+        <svg class="corner-ribbon-tl" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="corner-ribbon-br" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-tr" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-bl" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+
+        <div class="slide-content">
+          <div class="text-center mb-3">
+            <h2 class="slide-heading display-5 anim-item delay-1">EXAMPLE:</h2>
+            <div class="heading-underline anim-item delay-1"></div>
+          </div>
+
+          <div class="row align-items-center g-4">
+            <div class="col-md-5 anim-item delay-2">
+              <div class="bullet-card h-100">
+                <p class="slide-body-text mb-0">
+                  Misal ke taur par agar hum kisi person ka naam
+                  <strong>Ali</strong> save karna chahte hain to hum likhenge:
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-7 anim-item delay-3">
+              <div class="code-terminal">
+                <div class="terminal-header justify-content-between">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="term-dot bg-danger"></span>
+                    <span class="term-dot bg-warning"></span>
+                    <span class="term-dot bg-success"></span>
+                    <span class="ms-2 small" style="color: #9ed4ce"
+                      >strings.js</span
+                    >
+                  </div>
+                  <button
+                    class="btn btn-run-demo btn-sm py-1 px-3"
+                    onclick="
+                      runDemo(
+                        'String Variables Output',
+                        'name = &quot;Ali&quot;\ncity = &quot;Karachi&quot;\nmessage = &quot;Hello World&quot;',
+                      )
+                    "
+                  >
+                    <i class="bi bi-play-fill me-1"></i>Run String Demo
+                  </button>
+                </div>
+                <div class="fs-6 fs-sm-5 lh-lg">
+                  <div>
+                    <span class="code-keyword">let</span>
+                    <span class="code-var">name</span> =
+                    <span class="code-string">"Ali"</span>;
+                  </div>
+                  <div>
+                    <span class="code-keyword">let</span>
+                    <span class="code-var">city</span> =
+                    <span class="code-string">"Karachi"</span>;
+                  </div>
+                  <div>
+                    <span class="code-keyword">let</span>
+                    <span class="code-var">message</span> =
+                    <span class="code-string">"Hello World"</span>;
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: VARIABLES FOR NUMBERS ==================== -->
+      <section class="slide-card" data-slide="7">
+        <div class="card-lattice-bg"></div>
+        <div class="card-inner-frame"></div>
+        <svg class="corner-ribbon-tl" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="corner-ribbon-br" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-tr" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-bl" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+
+        <div class="slide-content">
+          <div class="text-center mb-3">
+            <h2 class="slide-heading h1 anim-item delay-1">
+              VARIABLES FOR NUMBERS
+            </h2>
+            <div class="heading-underline anim-item delay-1"></div>
+          </div>
+
+          <div class="row align-items-center g-4">
+            <div class="col-md-6 anim-item delay-2">
+              <div class="code-terminal">
+                <div class="terminal-header justify-content-between">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="term-dot bg-danger"></span>
+                    <span class="term-dot bg-warning"></span>
+                    <span class="term-dot bg-success"></span>
+                    <span class="ms-2 small" style="color: #9ed4ce"
+                      >numbers.js</span
+                    >
+                  </div>
+                  <button
+                    class="btn btn-run-demo btn-sm py-1 px-3"
+                    onclick="runDemo('Alert Result (10 + 20)', '30')"
+                  >
+                    <i class="bi bi-calculator me-1"></i>Run Calculation
+                  </button>
+                </div>
+                <div class="fs-6 lh-lg">
+                  <div>
+                    <span class="code-keyword">let</span>
+                    <span class="code-var">num1</span> =
+                    <span class="code-num">10</span>;
+                  </div>
+                  <div>
+                    <span class="code-keyword">let</span>
+                    <span class="code-var">num2</span> =
+                    <span class="code-num">20</span>;
+                  </div>
+                  <div>
+                    <span class="code-keyword">let</span>
+                    <span class="code-var">result</span> =
+                    <span class="code-var">num1</span> +
+                    <span class="code-var">num2</span>;
+                  </div>
+                  <div>
+                    <span class="code-func">alert</span>(<span class="code-var"
+                      >result</span
+                    >);
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 anim-item delay-3">
+              <div class="bullet-card h-100">
+                <p class="slide-body-text mb-0">
+                  JavaScript ki madad se hum addition, subtraction,
+                  multiplication aur division kar sakte hain.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: CONCLUSION ==================== -->
+      <section class="slide-card" data-slide="8">
+        <div class="card-lattice-bg"></div>
+        <div class="card-inner-frame"></div>
+        <svg class="corner-ribbon-tl" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="corner-ribbon-br" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg
+          class="mandala-ornament mandala-center-right d-none d-lg-block"
+          viewBox="0 0 200 200"
+        >
+          <use href="#mandalaSVG" />
+        </svg>
+
+        <div class="slide-content">
+          <div class="row">
+            <div class="col-lg-10">
+              <h2 class="slide-heading h1 anim-item delay-1">CONCLUSION</h2>
+              <div class="heading-underline-left anim-item delay-1"></div>
+
+              <p class="slide-body-text mb-2 anim-item delay-2">
+                Aaj humne JavaScript ke 3 important topics ke bare mein seekha.
+              </p>
+
+              <div
+                class="d-flex flex-column gap-2 my-2 anim-item delay-3"
+                style="max-width: 720px"
+              >
+                <div
+                  class="topic-row-box py-2 px-3 d-flex align-items-start gap-2"
+                >
+                  <span class="fw-bold" style="color: var(--teal-primary)"
+                    >1.</span
+                  >
+                  <span class="slide-body-text fs-5 mb-0"
+                    ><strong>Alerts:</strong> Screen par message show karne ke
+                    liye.</span
+                  >
+                </div>
+                <div
+                  class="topic-row-box py-2 px-3 d-flex align-items-start gap-2"
+                >
+                  <span class="fw-bold" style="color: var(--teal-primary)"
+                    >2.</span
+                  >
+                  <span class="slide-body-text fs-5 mb-0"
+                    ><strong>String Variables:</strong> Words aur sentences save
+                    karne ke liye.</span
+                  >
+                </div>
+                <div
+                  class="topic-row-box py-2 px-3 d-flex align-items-start gap-2"
+                >
+                  <span class="fw-bold" style="color: var(--teal-primary)"
+                    >3.</span
+                  >
+                  <span class="slide-body-text fs-5 mb-0"
+                    ><strong>Number Variables:</strong> Numbers save karne aur
+                    calculations karne ke liye.</span
+                  >
+                </div>
+              </div>
+
+              <p class="slide-body-text mb-1 mt-2 anim-item delay-4">
+                JavaScript web development ke liye aik bohat important
+                programming language hai.
+              </p>
+              <p
+                class="slide-body-text fw-bold mb-0 anim-item delay-5"
+                style="color: var(--teal-primary)"
+              >
+                Thank you everyone for listening to my presentation!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: THANK YOU ==================== -->
+      <section class="slide-card" data-slide="9">
+        <div class="card-lattice-bg"></div>
+        <div class="card-inner-frame"></div>
+        <svg class="corner-ribbon-tl" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="corner-ribbon-br" viewBox="0 0 240 150">
+          <use href="#cornerRibbonSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-tr" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+        <svg class="mandala-ornament mandala-bl" viewBox="0 0 200 200">
+          <use href="#mandalaSVG" />
+        </svg>
+
+        <div class="slide-content text-center">
+          <h1 class="slide-heading display-2 fw-bold anim-item delay-1 mb-2">
+            THANK YOU
+          </h1>
+          <div class="heading-underline anim-item delay-2"></div>
+          <p class="slide-subtitle anim-item delay-3 mb-3">
+            Presented by Nusrat • JavaScript Basics
+          </p>
+          <div class="anim-item delay-4">
+            <button class="btn btn-run-demo" onclick="goToSlide(0)">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Restart
+              Presentation
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= BOOTSTRAP FOOTER ================= -->
+    <footer class="pres-footer">
+      <div class="container-fluid px-3 px-lg-4">
+        <div class="progress pres-progress mb-2">
+          <div
+            class="progress-bar"
+            id="footerProgressBar"
+            role="progressbar"
+            style="width: 10%"
+            aria-valuenow="10"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          ></div>
+        </div>
+
+        <div
+          class="d-flex flex-wrap align-items-center justify-content-between gap-2"
+        >
+          <div class="small d-none d-md-block" style="color: #b7ded9">
+            <i class="bi bi-keyboard me-1 text-warning"></i>Use
+            <strong>&larr; / &rarr;</strong> Arrow Keys or Swipe
+          </div>
+
+          <!-- Slide Navigation Dots -->
+          <div
+            class="d-flex align-items-center justify-content-center gap-2 mx-auto"
+            id="slideDotsContainer"
+          >
+            <!-- Dots populated via JS -->
+          </div>
+
+          <!-- Prev / Next Buttons -->
+          <div class="d-flex align-items-center gap-2 ms-auto ms-md-0">
+            <button
+              class="btn btn-footer-nav"
+              id="footerPrevBtn"
+              onclick="prevSlide()"
+            >
+              <i class="bi bi-arrow-left me-1"></i>Prev
+            </button>
+            <button
+              class="btn btn-footer-nav"
+              id="footerNextBtn"
+              onclick="nextSlide()"
+            >
+              Next<i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= ALL SLIDES GRID OVERVIEW ================= -->
+    <div class="grid-overlay" id="gridOverlay">
+      <div class="container">
+        <div
+          class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom border-warning border-opacity-50"
+        >
+          <h3
+            class="mb-0"
+            style="
+              font-family: &quot;Cinzel&quot;, serif;
+              color: var(--gold-bright);
+            "
+          >
+            <i class="bi bi-grid-3x3-gap-fill me-2"></i>All Presentation Slides
+            (10)
+          </h3>
+          <button
+            class="btn btn-gold-outline px-3 py-1"
+            onclick="toggleGridView()"
+          >
+            <i class="bi bi-x-lg me-1"></i>Close
+          </button>
+        </div>
+        <div class="row g-3" id="gridThumbsContainer">
+          <!-- Thumbnails generated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= INTERACTIVE CODE OUTPUT MODAL ================= -->
+    <div
+      class="modal fade custom-demo-modal"
+      id="demoOutputModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5
+              class="modal-title d-flex align-items-center gap-2"
+              style="font-family: &quot;Cinzel&quot;, serif"
+            >
+              <i class="bi bi-window-stack"></i>
+              <span id="demoModalTitle">JavaScript Alert Box</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-4 text-center">
+            <div
+              class="p-3 rounded-3 mb-3"
+              style="
+                background: rgba(13, 92, 99, 0.08);
+                border: 1px solid rgba(13, 92, 99, 0.25);
+              "
+            >
+              <pre
+                class="mb-0 fs-5 fw-bold"
+                id="demoModalBody"
+                style="
+                  font-family: &quot;Fira Code&quot;, monospace;
+                  color: var(--teal-primary);
+                  white-space: pre-wrap;
+                "
+              ></pre>
+            </div>
+            <button
+              type="button"
+              class="btn btn-run-demo px-4"
+              data-bs-dismiss="modal"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      const slides = document.querySelectorAll(".slide-card");
+      const totalSlides = slides.length;
+      let currentSlide = 0;
+
+      const slideSummaries = [
+        {
+          num: 1,
+          title: "JAVASCRIPT BASIC",
+          desc: "Alert, Variable for string and Number",
+        },
+        {
+          num: 2,
+          title: "INTRODUCTION",
+          desc: "Assalam-o-Alaikum everyone! Mera naam Nusrat hai...",
+        },
+        {
+          num: 3,
+          title: "HAMARE AAJ KE TOPICS HAIN:",
+          desc: "1. Alerts, 2. Variables for Strings, 3. Variables for Numbers",
+        },
+        {
+          num: 4,
+          title: "ALERTS",
+          desc: "Alert JavaScript ka aik function hai...",
+        },
+        {
+          num: 5,
+          title: "EXAMPLE (ALERTS)",
+          desc: 'alert("Welcome to JavaScript!");',
+        },
+        {
+          num: 6,
+          title: "VARIABLES FOR STRINGS",
+          desc: "String Variable kya hota hai?",
+        },
+        {
+          num: 7,
+          title: "EXAMPLE (STRINGS)",
+          desc: 'let name = "Ali"; let city = "Karachi";',
+        },
+        {
+          num: 8,
+          title: "VARIABLES FOR NUMBERS",
+          desc: "let num1 = 10; let num2 = 20; alert(result);",
+        },
+        {
+          num: 9,
+          title: "CONCLUSION",
+          desc: "Aaj humne JavaScript ke 3 important topics seekhe.",
+        },
+        { num: 10, title: "THANK YOU", desc: "Presented by Nusrat" },
+      ];
+
+      // Initialize Dots & Grid Thumbnails
+      function initUI() {
+        const dotsContainer = document.getElementById("slideDotsContainer");
+        const gridContainer = document.getElementById("gridThumbsContainer");
+
+        dotsContainer.innerHTML = "";
+        gridContainer.innerHTML = "";
+
+        slideSummaries.forEach((item, index) => {
+          // Footer Dot
+          const dot = document.createElement("button");
+          dot.className = "slide-dot" + (index === 0 ? " active" : "");
+          dot.setAttribute("aria-label", `Go to slide ${item.num}`);
+          dot.onclick = () => goToSlide(index);
+          dotsContainer.appendChild(dot);
+
+          // Grid Thumbnail
+          const col = document.createElement("div");
+          col.className = "col-12 col-sm-6 col-md-4 col-lg-3";
+          col.innerHTML = `
+                    <div class="grid-thumb-card ${index === 0 ? "active-thumb" : ""}" data-thumb="${index}" onclick="selectFromGrid(${index})">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="thumb-badge">Slide ${item.num}</span>
+                            <i class="bi bi-diamond-fill" style="color: var(--gold-rich); font-size: 0.7rem;"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1" style="font-family: 'Cinzel', serif; color: var(--teal-primary); font-size: 0.95rem;">
+                            ${item.title}
+                        </h6>
+                        <p class="small mb-0" style="color: var(--text-muted-slate);">
+                            ${item.desc}
+                        </p>
+                    </div>
+                `;
+          gridContainer.appendChild(col);
+        });
+
+        updateSlideState();
+      }
+
+      function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+        slides[currentSlide].classList.remove("active");
+        currentSlide = index;
+        slides[currentSlide].classList.add("active");
+        updateSlideState();
+
+        // Close mobile navbar if open
+        const navCollapse = document.getElementById("presNavMenu");
+        if (navCollapse && navCollapse.classList.contains("show")) {
+          const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+          if (bsCollapse) bsCollapse.hide();
+        }
+      }
+
+      function nextSlide() {
+        if (currentSlide < totalSlides - 1) {
+          goToSlide(currentSlide + 1);
+        }
+      }
+
+      function prevSlide() {
+        if (currentSlide > 0) {
+          goToSlide(currentSlide - 1);
+        }
+      }
+
+      function updateSlideState() {
+        // Update Counter & Progress Bar
+        document.getElementById("navSlideCounter").textContent =
+          `Slide ${currentSlide + 1} / ${totalSlides}`;
+        const progressPct = ((currentSlide + 1) / totalSlides) * 100;
+        const progBar = document.getElementById("footerProgressBar");
+        progBar.style.width = `${progressPct}%`;
+        progBar.setAttribute("aria-valuenow", progressPct);
+
+        // Update Prev/Next Buttons
+        const isFirst = currentSlide === 0;
+        const isLast = currentSlide === totalSlides - 1;
+        document.getElementById("sidePrevBtn").disabled = isFirst;
+        document.getElementById("footerPrevBtn").disabled = isFirst;
+        document.getElementById("sideNextBtn").disabled = isLast;
+        document.getElementById("footerNextBtn").disabled = isLast;
+
+        // Update Dots
+        document.querySelectorAll(".slide-dot").forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === currentSlide);
+        });
+
+        // Update Grid Thumbnails
+        document.querySelectorAll(".grid-thumb-card").forEach((thumb, idx) => {
+          thumb.classList.toggle("active-thumb", idx === currentSlide);
+        });
+
+        // Update Active Navbar Chapter Link
+        document.querySelectorAll(".nav-chapter-btn").forEach((btn) => {
+          const ch = parseInt(btn.getAttribute("data-chapter"), 10);
+          let isActive = false;
+          if (ch === 3 && (currentSlide === 3 || currentSlide === 4))
+            isActive = true;
+          else if (ch === 5 && (currentSlide === 5 || currentSlide === 6))
+            isActive = true;
+          else if (ch === 8 && (currentSlide === 8 || currentSlide === 9))
+            isActive = true;
+          else if (ch === currentSlide) isActive = true;
+          btn.classList.toggle("active", isActive);
+        });
+      }
+
+      // Grid Overlay Toggle
+      function toggleGridView() {
+        const overlay = document.getElementById("gridOverlay");
+        overlay.classList.toggle("open");
+      }
+
+      function selectFromGrid(index) {
+        goToSlide(index);
+        document.getElementById("gridOverlay").classList.remove("open");
+      }
+
+      // Interactive Demo Modal
+      function runDemo(title, message) {
+        document.getElementById("demoModalTitle").textContent = title;
+        document.getElementById("demoModalBody").textContent = message;
+        const demoModal = new bootstrap.Modal(
+          document.getElementById("demoOutputModal"),
+        );
+        demoModal.show();
+      }
+
+      // Fullscreen Toggle
+      function toggleFullscreen() {
+        const icon = document.getElementById("fsIcon");
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+          icon.classList.replace("bi-arrows-fullscreen", "bi-fullscreen-exit");
+        } else {
+          document.exitFullscreen().catch(() => {});
+          icon.classList.replace("bi-fullscreen-exit", "bi-arrows-fullscreen");
+        }
+      }
+
+      // Keyboard Navigation
+      document.addEventListener("keydown", (e) => {
+        const gridOpen = document
+          .getElementById("gridOverlay")
+          .classList.contains("open");
+        const modalOpen = document
+          .getElementById("demoOutputModal")
+          .classList.contains("show");
+        if (gridOpen) {
+          if (e.key === "Escape") toggleGridView();
+          return;
+        }
+        if (modalOpen) return;
+
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          prevSlide();
+        }
+      });
+
+      // Mobile Touch Swipe Support
+      let touchStartX = 0;
+      let touchEndX = 0;
+      const stage = document.getElementById("presentationStage");
+
+      stage.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        },
+        { passive: true },
+      );
+
+      stage.addEventListener(
+        "touchend",
+        (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          const diff = touchStartX - touchEndX;
+          if (Math.abs(diff) > 50) {
+            if (diff > 0) nextSlide();
+            else prevSlide();
+          }
+        },
+        { passive: true },
+      );
+
+      // Initialize on load
+      window.addEventListener("DOMContentLoaded", initUI);
+    </script>
+  </body>
+</html>
