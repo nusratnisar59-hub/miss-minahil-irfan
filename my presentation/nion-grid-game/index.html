@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON GRID // PLAYABLE ARCADE (CH 21-35)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-hud">
+    <div class="game-brand">
+      <div class="brand-badge">⚡</div>
+      <div>
+        <h1>NEON GRID ARENA</h1>
+        <span id="clockLabel">SYNCING...</span>
+      </div>
+    </div>
+
+    <div class="hud-metrics">
+      <div class="metric"><small>SCORE</small><strong id="scoreVal">0000</strong></div>
+      <div class="metric"><small>WAVE</small><strong id="waveVal">01</strong></div>
+      <div class="metric"><small>TIME</small><strong id="timeVal" style="color:#00ff88;">0.0s</strong></div>
+      <div class="metric"><small>LIVES</small><strong id="livesVal">❤️❤️❤️</strong></div>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <aside class="side-panel">
+      <div>
+        <div class="panel-title">POWER-UPS</div>
+        <div class="slot-item active" id="bombSlot"><span>[SPACE] Pulse Bomb</span><span id="bombCount">x1</span></div>
+        <div class="slot-item"><span>[ARROWS / WASD]</span><span>MOVE</span></div>
+        <div class="slot-item"><span>Green Orb</span><span>+10 PTS</span></div>
+        <div class="slot-item"><span>Red Hazard</span><span>-1 LIFE</span></div>
+        <div class="slot-item"><span>Mode Code</span><strong id="modeChar">I</strong></div>
+        <div class="slot-item"><span>Next Check</span><strong id="nextCheck">--:--</strong></div>
+      </div>
+      <div class="status-note" id="eventFeed">&gt; Press START GAME to launch.</div>
+    </aside>
+
+    <section class="game-viewport" id="viewportBox">
+      <div class="viewport-tag" id="arenaBanner">READY // CLICK START</div>
+      <canvas id="gameCanvas"></canvas>
+    </section>
+
+    <aside class="side-panel">
+      <div>
+        <div class="panel-title">MISSION RADAR</div>
+        <div class="slot-item"><span>Targets Left</span><strong id="targetsVal">12</strong></div>
+        <div class="slot-item"><span>Speed Factor</span><strong id="speedVal">1.0x</strong></div>
+        <div class="slot-item"><span>Best Score</span><strong id="bestVal">0000</strong></div>
+      </div>
+      <div class="status-note">Collect 12 Green Orbs per wave!</div>
+    </aside>
+  </main>
+
+  <footer class="bottom-dock">
+    <div class="action-buttons">
+      <button class="btn" onclick="startGame()">START GAME</button>
+      <button class="btn btn-cyan" onclick="togglePause()">PAUSE / RESUME</button>
+      <button class="btn btn-cyan" onclick="resetGame()">RESET</button>
+    </div>
+    <div class="status-note">Controls: Arrow Keys / WASD to Move • Space for Pulse Bomb</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON GRID // PLAYABLE ARCADE (CH 21-35)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-hud">
+        <div class="game-brand">
+            <div class="brand-badge">
+              ⚡  
+            </div>
+            <div>
+                <h1>NEON GRID ARENA</h1>
+                <SPAN id="clockLabel">SYNCING...</SPAN>
+            </div>
+        </div>
+
+        <div class="hud-metrics">
+            <div class="metric"><small>SCORE</small><strong id="scoreVel">0000</strong></div>
+            <div class="metric"><small>WAVE</small><strong id="waveVel">01</strong></div>
+            <div class="metric"><small>TIME</small><strong class="timevel" style="color: #00ff88;">0.0s</strong></div>
+            <div class="metric"><small>LIVES</small><strong id="livesVel">❤️❤️❤️</strong></div>
+        </div>
+    </header>
+
+<main class="main-stage">
+   <aside class="side-panel">
+    <div>
+        <div class="panel-title">POWER-UPS</div>
+
+    </div>
+   </aside> 
+</main>
+
+
+
+</body>
+<script src="script.js"></script>
+</html> -->
