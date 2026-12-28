@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    // 1. Array methods (slice, splice, update)
+let arr = ["maryam", "amber", 78, true];
+console.log(arr[1]);
+console.log(arr.slice(1, 2));
+arr.splice(1, 2, "maria", "laiba", "anya");
+console.log(arr);
+arr[2] = "laiba";
+console.log(arr);
+
+// 2. Simple for loop
+for (let i = 0; i <= 5; i++) {
+    console.log(i);
+}
+
+// 3. Course check with loop & toLowerCase()
+let str = ["web", "graphics", "figma", "ai"];
+let student = prompt("enter your course");
+
+for (let i = 0; i < str.length; i++) {
+    if (student.toLowerCase() === str[i]) {
+        console.log("you are selected");
+        break;
+    } else {
+        console.log("better luck next time");
+    }
+}
+
+// 4. Nested for loop (countries & cities)
+let country = ["pakistan", "turkey"]; // baaki items blurry hain
+let cities = ["karachi", "lahore", "islamabad", "quetta"];
+
+for (let i = 0; i < country.length; i++) {
+    for (let j = 0; j < cities.length; j++) {
+        console.log(cities[j], country[i]);
+    }
+}
+</script>
+</html>

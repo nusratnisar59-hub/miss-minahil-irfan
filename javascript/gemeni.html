@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body>
+<script>
+  // let num = 90;
+// let str = num.toString();
+// console.log(typeof(str)); // "string"
+
+// let nums = 67.98467;
+// console.log(nums.toFixed(3)); // "67.985"
+
+// let date = new Date();
+// let time = date.toString();
+// console.log(time);
+// console.log(typeof(time)); // "string"
+
+// let futureDate = new Date("June 30, 2035");
+// console.log(futureDate);
+
+// function getData() {
+//   alert("Hello my name is minahil");
+// }
+
+// getData();
+
+// function getData(a, b) {
+//   console.log(a + b);
+// }
+
+// getData(7, 4); // 11
+
+// function orderNow() {
+//   alert("Your order has confirmed!");
+// }
+
+// function addNumbers(x, y) {
+//   return x + y;
+// }
+
+// let result = addNumbers(5, 10);
+// console.log(result); // 15
+
+// 1. Aaj ki date lena
+let today = new Date();
+let year = today.getFullYear();   // Maslan: 2026
+let month = today.getMonth();     // 0 se 11 (December = 11)
+
+// Heading par mahina aur saal dikhana
+let monthNames = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"
+];
+document.getElementById("monthTitle").textContent = monthNames[month] + " " + year;
+
+// 2. Mahine mein total kitne din hain
+let totalDays = new Date(year, month + 1, 0).getDate();
+
+// 3. Mahine ki 1 tareekh kis din (0 = Sun, 1 = Mon...) ko aati hai
+let startDay = new Date(year, month, 1).getDay();
+
+let grid = document.getElementById("calendarGrid");
+
+// 4. Shuru ke khali boxes lagana
+for (let i = 0; i < startDay; i++) {
+  let emptyBox = document.createElement("div");
+  emptyBox.className = "day-box empty";
+  grid.appendChild(emptyBox);
+}
+
+// 5. 1 se totalDays tak tareekhein likhna
+for (let day = 1; day <= totalDays; day++) {
+  let dayBox = document.createElement("div");
+  dayBox.className = "day-box";
+  dayBox.textContent = day;
+  grid.appendChild(dayBox);
+}
+</script>
+</html>
